@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --todo-canvas: #fbfbfa;
+  --todo-surface: #ffffff;
+  --todo-surface-raised: #f4f4f2;
+  --todo-surface-selected: #eef2ff;
+  --todo-ink: #171717;
+  --todo-ink-muted: #5f6368;
+  --todo-ink-subtle: #8a8f98;
+  --todo-border: #e2e2df;
+  --todo-border-strong: #c8c8c2;
+  --todo-accent: #4f6df5;
+  --todo-accent-hover: #3f5ee6;
+  --todo-accent-soft: #e6ebff;
+  --todo-on-accent: #ffffff;
+  --todo-success: #168a4a;
+  --todo-warning: #b7791f;
+  --todo-danger: #d04444;
+  --todo-focus-ring: rgba(79, 109, 245, 0.28);
+  --todo-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --todo-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --todo-shadow-popover: 0 16px 48px rgba(15, 23, 42, 0.14);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--todo-canvas);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--todo-canvas);
+  color: var(--todo-ink);
+  font-family: var(--todo-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--todo-focus-ring);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .app-backdrop {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(244, 244, 242, 0.84)),
+      repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(23, 23, 23, 0.035) 31px, rgba(23, 23, 23, 0.035) 32px),
+      var(--todo-canvas);
+  }
+
+  .shell-frame {
+    @apply mx-auto grid min-h-screen w-full max-w-[1440px] lg:grid-cols-[264px_minmax(0,1fr)];
+  }
+
+  .sidebar-panel {
+    @apply hidden border-r border-border px-4 py-5 lg:block;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .brand-mark {
+    @apply grid h-8 w-8 place-items-center rounded-md bg-accent text-sm font-bold text-white;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px rgba(79, 109, 245, 0.22);
+  }
+
+  .nav-button {
+    @apply grid h-10 grid-cols-[1fr_auto] items-center rounded-md px-3 text-left text-sm transition;
+    transition-duration: 160ms;
+  }
+
+  .nav-button-active {
+    @apply bg-accentSoft text-accent;
+    box-shadow: inset 3px 0 0 var(--todo-accent);
+  }
+
+  .nav-button-idle {
+    @apply text-muted hover:bg-raised hover:text-ink;
+  }
+
+  .main-stage {
+    @apply min-w-0 px-4 py-4 sm:px-6 sm:py-6 lg:px-8;
+  }
+
+  .stat-pill {
+    @apply rounded-md border border-border bg-surface px-3 py-2 text-center text-xs text-subtle;
+    box-shadow: 0 1px 0 rgba(23, 23, 23, 0.025);
+  }
+
+  .panel {
+    @apply rounded-todo border border-border bg-surface;
+    box-shadow: 0 1px 0 rgba(23, 23, 23, 0.025);
+  }
+
+  .control-field {
+    @apply h-10 rounded-md border border-border bg-surface px-3 text-ink transition placeholder:text-subtle;
+    transition-duration: 160ms;
+  }
+
+  .control-field:hover {
+    border-color: var(--todo-border-strong);
+  }
+
+  .primary-button {
+    @apply h-10 rounded-md bg-accent px-4 font-semibold text-white transition;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px rgba(79, 109, 245, 0.22);
+    transition-duration: 160ms;
+  }
+
+  .primary-button:hover {
+    background: var(--todo-accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .primary-button:active {
+    transform: translateY(0);
+  }
+
+  .chip-button {
+    @apply h-8 rounded-full border px-3 text-xs font-medium transition;
+    transition-duration: 160ms;
+  }
+
+  .chip-button-active {
+    @apply border-transparent bg-accentSoft text-accent;
+  }
+
+  .chip-button-idle {
+    @apply border-border bg-surface text-muted hover:text-ink;
+  }
+
+  .chip-button-idle:hover {
+    border-color: var(--todo-border-strong);
+    background: var(--todo-surface-raised);
+  }
+
+  .task-section {
+    @apply overflow-hidden rounded-todo border border-border bg-surface;
+    box-shadow: 0 1px 0 rgba(23, 23, 23, 0.025);
+  }
+
+  .task-row {
+    @apply grid min-h-14 grid-cols-[24px_minmax(0,1fr)_auto] items-start gap-3 border-b border-border px-4 py-3 last:border-b-0 sm:grid-cols-[24px_minmax(0,1fr)_auto_76px] sm:items-center;
+    transition: background 160ms ease, box-shadow 160ms ease;
+  }
+
+  .task-row:hover {
+    background: var(--todo-surface-raised);
+  }
+
+  .task-row-done {
+    background: rgba(244, 244, 242, 0.68);
+  }
+
+  .check-button {
+    @apply mt-0.5 grid h-[18px] w-[18px] place-items-center rounded-md border text-[11px] transition sm:mt-0;
+    transition-duration: 160ms;
+  }
+
+  .delete-button {
+    @apply col-start-3 h-8 rounded-md px-2 text-sm text-danger transition sm:col-start-auto;
+    transition-duration: 160ms;
+  }
+
+  .delete-button:hover {
+    background: #fff0f0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 1ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
